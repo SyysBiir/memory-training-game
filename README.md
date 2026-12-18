@@ -1,8 +1,32 @@
-# memory-training-game
-> A game to train your working memory
+# Memory Training 2.0
 
-<a href="https://play.google.com/store/apps/details?id=com.gitsiamcat.training"><img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png" height=60px /></a>
+Тренажёр рабочей памяти для браузера, Android и iOS. Интерфейс на русском и английском. Прогресс хранится на этом устройстве в AsyncStorage. В браузере история привязана к адресу сайта.
 
-You will be given 5 numbers. Your task is to try to remember them in 2 seconds, then add the first with the second in your mind, and write down the resulting amount; add the second number with the third, write down the amount; etc. Thus, 4 amounts should be received and recorded from you. The calculation and execution time is 15 seconds. Then proceed to the next row of numbers
+## Запуск
 
-**Play now https://syysbiir.github.io/memory-training-game/**
+Для игры без установки откройте `web-build/index.html` в браузере. Команда `npm run portable` обновляет этот файл. Для постоянной истории используйте один и тот же браузер и адрес.
+
+Для тестов нужен Node.js 22.18+ с поддержкой TypeScript. Используйте npm.
+
+```sh
+npm ci
+npm run web
+```
+
+Команды npm run android и npm run ios запускают Expo для соответствующей платформы. Для симулятора iOS нужен macOS.
+
+## Как играть
+
+В классическом режиме запомните ряд за 2 секунды, затем за 15 секунд введите суммы соседних чисел. Например, для 3 5 2 7 4 ответом будет 8 7 9 11. Можно выбрать поле, чтобы исправить значение. Единица в начале суммы ожидает вторую цифру. В умножении используйте стрелку вправо после однозначного ответа от 1 до 4.
+
+На компьютере доступны цифры, минус, стрелки влево и вправо, Backspace и Enter. Пауза действует со следующего раунда. При выходе через крестик незавершённая тренировка не сохраняется.
+
+В настройках меняются интервалы, количество раундов и цель на день. Задание дня использует фиксированные параметры и локальную календарную дату. В режиме «Без конца» тренировка завершается после раунда, в котором накопилось три ошибки. В адаптивном режиме ряд растёт после 100% и сокращается при результате ниже 60%, от 3 до 8 чисел.
+
+## Проверки и сборка
+
+- npm test запускает тесты правил.
+- npm run check проверяет типы.
+- npm run build создаёт веб-версию в dist.
+- node smoke.cjs после сборки проверяет игру в Edge без видимого окна. Переменная BROWSER_CHANNEL позволяет выбрать другой установленный браузер Chromium.
+- npm run deploy собирает версию для пути /memory-training-game и публикует dist в gh-pages.
